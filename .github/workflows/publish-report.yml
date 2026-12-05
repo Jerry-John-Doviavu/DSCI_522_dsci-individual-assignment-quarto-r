@@ -24,11 +24,13 @@ jobs:
             --input_dir="data/00030067-eng.csv" \
             --out_dir="results"
 
-      - name: Render the report
+      - name: Render HTML and PDF reports
         run: |
           quarto render reports/qmd_example.qmd --to html -M embed-resources:true
+          quarto render reports/qmd_example.qmd --to typst
           mkdir -p _site
           cp reports/qmd_example.html _site/index.html
+          cp reports/qmd_example.pdf _site/qmd_example.pdf
 
       - name: Upload the website files
         uses: actions/upload-pages-artifact@v5
